@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nidhi Enterprises</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --dark: #1a1a1a;
+    --orange: #e85d04;
+    --mid: #6b6b6b;
+    --card-bg: #ede8df;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 60px;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 0.92rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Logo animation container */
+  .logo-splash {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: splashFade 0.6s ease 2.2s forwards;
+  }
+
+  .logo-rotate {
+    width: 200px;
+    height: 200px;
+    animation: spin 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg) scale(0.5); opacity: 0; }
+    30% { opacity: 1; }
+    80% { transform: rotate(720deg) scale(1.1); }
+    100% { transform: rotate(720deg) scale(1); }
+  }
+
+  @keyframes splashFade {
+    0% { opacity: 1; pointer-events: all; }
+    100% { opacity: 0; pointer-events: none; }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--mid);
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 2.8s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--dark);
+    max-width: 800px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.2s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--dark);
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange); transform: scale(1.04); }
+
+  .hero-img-strip {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.4s forwards;
+  }
+
+  .hero-img-strip img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 50px;
+  }
+
+  /* ABOUT */
+  #about { background: var(--card-bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #333;
+  }
+
+  .about-img {
+    position: relative;
+  }
+
+  .about-img img {
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    height: 420px;
+    display: block;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--dark);
+    color: #fff;
+    padding: 20px 28px;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+
+  .about-badge span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.7;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  /* PRODUCT SECTIONS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  #women .product-card, #kids .product-card { background: #ede8df; }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .product-card:hover img { transform: scale(1.05); }
+
+  .product-info {
+    padding: 20px 22px;
+  }
+
+  .product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .product-info p {
+    font-size: 0.87rem;
+    color: var(--mid);
+  }
+
+  /* CONTACT */
+  #contact { background: var(--dark); color: #fff; }
+
+  #contact .section-title { color: #fff; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info { }
+  .contact-info p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 30px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .contact-detail {
+    padding-top: 6px;
+  }
+
+  .contact-detail .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 4px;
+  }
+
+  .contact-detail .value {
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .contact-form { }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border 0.2s;
+    outline: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--orange); }
+
+  .form-group textarea { height: 130px; resize: none; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    padding: 17px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-submit:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 30px 60px;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* DIVIDER */
+  .divider {
+    width: 50px;
+    height: 4px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-bottom: 30px;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .hero { padding: 100px 24px 40px; }
+    section { padding: 70px 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .hero-img-strip { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 20px; }
+    .logo-rotate { width: 140px; height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGO SPLASH -->
+<div class="logo-splash">
+  <img class="logo-rotate" src="/mnt/user-data/uploads/Orange_Black_Cream_Modern_Shoes_Store_Logo.png" alt="Nidhi Enterprises Logo">
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Nidhi Enterprises</div>
+  <div class="nav-links">
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#kids">Kids</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Your style, our passion — Est. 1998</p>
+  <h1 class="hero-title">Step into quality, walk with confidence.</h1>
+  <div class="hero-cta">
+    <a href="#men" class="btn-primary">Shop Now</a>
+  </div>
+  <div class="hero-img-strip">
+    <img src="/mnt/user-data/uploads/cdf429eb-c201-485e-85fc-5755f63c99f9.JPG" alt="Go Chase sneaker">
+    <img src="/mnt/user-data/uploads/ae3cfde8-5efc-4e9e-b232-bd5c707d82a2.JPG" alt="Lakhani shoe">
+    <img src="/mnt/user-data/uploads/7957cfe1-fd12-4c08-b737-e02c43b8c429.JPG" alt="Nushi shoe">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Our Story</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title">About Us</h2>
+      <div class="divider"></div>
+      <p>NIDHI ENTERPRISES, established in 1998, has grown steadily under the dynamic leadership of CEO Mr. Shailendra Yadav, who has been carrying forward its legacy for over a decade with vision and dedication. With a strong foundation built on trust, quality, and customer satisfaction, the company has consistently adapted to changing market trends while maintaining its core values.</p>
+      <br>
+      <p>Under his guidance, NIDHI ENTERPRISES has expanded its operations, strengthened client relationships, and embraced innovation to enhance efficiency and productivity. The organization's commitment to excellence, ethical business practices, and long-term partnerships has positioned it as a reliable and respected name in the industry.</p>
+      <br>
+      <p>As it continues to evolve, NIDHI ENTERPRISES remains focused on sustainable growth, technological advancement, and delivering superior value to its customers.</p>
+    </div>
+    <div class="about-img">
+      <img src="/mnt/user-data/uploads/1000097362.jpg" alt="Mr. Shailendra Yadav, CEO">
+      <div class="about-badge">
+        Mr. Shailendra Yadav
+        <span>Chief Executive Officer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEN -->
+<section id="men">
+  <p class="section-label">Collection</p>
+  <h2 class="section-title">Men's Footwear</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/cdf429eb-c201-485e-85fc-5755f63c99f9.JPG" alt="Go Chase Sneaker">
+      <div class="product-info">
+        <h3>Go Chase High-Top</h3>
+        <p>Premium mid-top sneaker — bold & sporty</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/e3f4a32d-e405-48eb-a80d-954c36d9b172.JPG" alt="Cuamps Sneaker">
+      <div class="product-info">
+        <h3>Cuamps Sport Runner</h3>
+        <p>Classic white with red & blue accents</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/6b1f1e06-a580-40a5-b959-57e73d0b7259.JPG" alt="Puma Sole">
+      <div class="product-info">
+        <h3>Puma Nitro Outsole</h3>
+        <p>High-performance grip & cushioning</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WOMEN -->
+<section id="women" style="background: var(--card-bg);">
+  <p class="section-label">Collection</p>
+  <h2 class="section-title">Women's Footwear</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/7957cfe1-fd12-4c08-b737-e02c43b8c429.JPG" alt="Nushi Blue">
+      <div class="product-info">
+        <h3>Nüshi Aero Blue</h3>
+        <p>Lightweight mesh runner — sky blue comfort</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/e892bbc9-2715-4704-9e7f-0a8850031ecd.JPG" alt="Lakhani Women">
+      <div class="product-info">
+        <h3>Lakhani Active</h3>
+        <p>White & navy — clean, everyday elegance</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/ffe9f6ad-f09a-4b8c-bbac-d479aaeb8e3f.JPG" alt="Nushi Lavender">
+      <div class="product-info">
+        <h3>Nüshi Lavender</h3>
+        <p>Pastel-purple slip-on — casual chic</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIDS -->
+<section id="kids">
+  <p class="section-label">Collection</p>
+  <h2 class="section-title">Kids' Footwear</h2>
+  <div class="products-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 720px;">
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/ae3cfde8-5efc-4e9e-b232-bd5c707d82a2.JPG" alt="Newkix Kids">
+      <div class="product-info">
+        <h3>Newkix Runner</h3>
+        <p>Grey & orange — built for active kids</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="/mnt/user-data/uploads/6129c55b-1043-4b91-9ff7-3facee8c54e2.JPG" alt="Go Chase Kids">
+      <div class="product-info">
+        <h3>Go Chase Junior</h3>
+        <p>Tan & forest green — stylish & durable</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label" style="color: var(--orange);">Get In Touch</p>
+  <h2 class="section-title">Contact Us</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>We're here to help. Reach out for bulk orders, partnerships, or any enquiries about our footwear collection.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">👤</div>
+        <div class="contact-detail">
+          <div class="label">Contact Person</div>
+          <div class="value">Shailendra Chaudhary</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-detail">
+          <div class="label">Email</div>
+          <div class="value">nidhienterprises@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <div class="label">Phone</div>
+          <div class="value">+91 7838164062</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <div class="label">Address</div>
+          <div class="value">New Delhi — 110041</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <input type="text" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Email Address">
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Subject">
+      </div>
+      <div class="form-group">
+        <textarea placeholder="Your Message"></textarea>
+      </div>
+      <button class="btn-submit">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Nidhi Enterprises</strong> — Est. 1998 · New Delhi · All rights reserved &copy; 2026
+</footer>
+
+</body>
+</html>
